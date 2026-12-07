@@ -19,7 +19,9 @@ public final class OptionsPage {
 
     public static void register() {
         SodiumOptions.register(SodiumLeafCulling.MOD_ID, options -> options
-            .setName(SodiumLeafCulling.NAME)
+            .setName("Leaf Culling")   // in Sodium's menu "Sodium" would be said twice
+            .setNonTintedIcon(SodiumLeafCulling.id("icon.png"))
+            .setColorTheme(0x97E060)   // the green of the mod's logo
             .addPage(options.createOptionPage(SodiumLeafCulling.id("leaves"))
                 .setName(Component.translatable("sodiumleafculling.options.page"))
                 .addOptionGroup(options.createOptionGroup(SodiumLeafCulling.id("culling"))
