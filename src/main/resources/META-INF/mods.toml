@@ -1,25 +1,37 @@
+# Forge 1.20.1. Mixins are listed in the jar manifest (MixinConfigs), not here.
 modLoader = "javafml"
-loaderVersion="[1,)"
-license="${license}"
-showAsResourcePack=false
-
-issueTrackerURL = "https://github.com/${github}/${name}/issues"
+loaderVersion = "[0,)"
+license = "${license}"
 
 [[mods]]
-modId="${id}"
-version="${version}"
-displayName="${display_name}"
-authors="${author}"
-description="${description}"
-logoFile="assets/${namespace}/textures/mod_logo.png"
-displayURL = "https://github.com/${github}/${name}/"
+modId = "${id}"
+version = "${version}"
+displayName = "${name}"
+authors = "${author}"
+displayURL = "${homepage}"
+logoFile = "assets/sodium_leaf_culling/icon.png"
+description = '''${description}'''
+# A client-only or server-only mod doesn't have to match the other side's version
+displayTest = "IGNORE_ALL_VERSION"
 
-[[mixins]]
-config = "mixins.${id}.json"
+[[dependencies.${id}]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[${mc},${mc_next})"
+ordering = "NONE"
+side = "BOTH"
 
-[[dependencies."${id}"]]
-modId="minecraft"
-mandatory=true
-versionRange="${mc}"
-ordering="NONE"
-side="BOTH"
+# Xenon (an Embeddium fork with its own leaf culling) also answers to this id; with it the mod switches itself off
+[[dependencies.${id}]]
+modId = "embeddium"
+mandatory = true
+versionRange = "[0.3,)"
+ordering = "AFTER"
+side = "CLIENT"
+
+[[dependencies.${id}]]
+modId = "sodium_options_api"
+mandatory = false
+versionRange = "[2.0.0,)"
+ordering = "AFTER"
+side = "CLIENT"

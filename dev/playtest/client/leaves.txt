@@ -1,0 +1,57 @@
+# Leaf culling end to end: a 7x7x7 cube of leaves is placed again in every mode (stone first, so the client sees a change), and the mod's counters say what the
+# chunk mesher did with it (src/.../selftest/LeafChecks); screenshots show it. Needs the dev mods (Sodium / Embeddium).
+
+cmd weather clear
+[>=1.21.11] cmd gamerule advance_time false
+[<1.21.11] cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd gamemode creative @a
+cmd tp @a 0.5 -59 0.5 -90 -5
+wait 60
+
+java mod_loaded
+java active
+
+# solid aggressive (the default): leaves enclosed on four sides become solid, faces against them are dropped
+java mode SOLID_AGGRESSIVE
+cmd fill 4 -60 -3 10 -54 3 minecraft:stone
+wait 20
+cmd fill 4 -60 -3 10 -54 3 minecraft:oak_leaves[persistent=true]
+wait 60
+java hidden yes
+java solid yes
+shot 1_solid_aggressive
+
+java mode SOLID
+cmd fill 4 -60 -3 10 -54 3 minecraft:stone
+wait 20
+cmd fill 4 -60 -3 10 -54 3 minecraft:oak_leaves[persistent=true]
+wait 60
+java hidden yes
+java solid yes
+shot 2_solid
+
+# hollow: only the outer two layers are drawn, nothing is made solid
+java mode HOLLOW
+cmd fill 4 -60 -3 10 -54 3 minecraft:stone
+wait 20
+cmd fill 4 -60 -3 10 -54 3 minecraft:oak_leaves[persistent=true]
+wait 60
+java hidden yes
+java solid no
+shot 3_hollow
+
+# none: Sodium's own leaves
+java mode NONE
+cmd fill 4 -60 -3 10 -54 3 minecraft:stone
+wait 20
+cmd fill 4 -60 -3 10 -54 3 minecraft:oak_leaves[persistent=true]
+wait 60
+java hidden no
+java solid no
+shot 4_none
+
+java mode SOLID_AGGRESSIVE
+cmd fill 4 -60 -3 10 -54 3 minecraft:stone
+cmd fill 4 -60 -3 10 -54 3 minecraft:air
+logged director_ran /\[playtest\] finished/

@@ -1,31 +1,26 @@
 {
-	"schemaVersion": 1,
-	"id": "${id}",
-	"name": "${display_name}",
-	"version": "${version}",
-	"description": "${description}",
-	"authors": [
-		"${author}"
-	],
-	"contact": {
-		"sources": "https://github.com/${github}/${name}",
-		"issues": "https://github.com/${github}/${name}/issues"
-	},
-	"license": "${license}",
-	"icon": "assets/${namespace}/textures/mod_logo.png",
-	"environment": "*",
-	"mixins": [
-		"mixins.${id}.json"
-	],
-	"entrypoints" : {
-		"mixinsquared": [
-			"${group}.${namespace}.LeafCullingMixinCanceller"
-		]
-	},
-	"depends": {
-		"minecraft": "${mc}",
-		"fabricloader": ">=0.15.0",
-		"fabric-api": "*"
-	},
-	"accessWidener": "${id}.accesswidener"
+  "schemaVersion": 1,
+  "id": "${id}",
+  "version": "${version}",
+  "name": "${name}",
+  "description": "${description}",
+  "authors": ["${author}"],
+  "contact": { "homepage": "${homepage}" },
+  "license": "${license}",
+  "icon": "assets/sodium_leaf_culling/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "main": ["toni.sodiumleafculling.platform.fabric.FabricEntry"],
+    "client": ["toni.sodiumleafculling.platform.fabric.FabricClientEntry"]
+  },
+  "mixins": ["sodium_leaf_culling.mixins.json"],
+  "depends": {
+    "fabricloader": ">=${fabric_loader}",
+    "minecraft": "${mc_range}",
+    "java": ">=${java}",
+    "sodium": ">=${mc.startsWith('26') ? '0.9.0' : mc.startsWith('1.21') ? '0.8.0' : '0.5.0'}"
+  },
+  "recommends": {
+    "sodium_options_api": "*"
+  }
 }

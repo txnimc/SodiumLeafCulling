@@ -1,0 +1,44 @@
+{
+  "tiers": {
+    "quick": [
+      {
+        "targets": [
+          "26.3-fabric"
+        ],
+        "mode": "server",
+        "script": "server/smoke.txt"
+      }
+    ],
+    "servers": [
+      {
+        "targets": [
+          "26.3-neoforge",
+          "26.1.2-neoforge",
+          "1.21.1-neoforge",
+          "1.20.1-forge"
+        ],
+        "mode": "server",
+        "script": "server/smoke.txt"
+      }
+    ],
+    "full": [
+      {
+        "targets": "all",
+        "mode": "server",
+        "script": "server/smoke.txt"
+      },
+      {
+        "targets": "all",
+        "mode": "client",
+        "script": "client/smoke.txt"
+      }
+    ],
+    "leaves": [
+      {
+        "targets": "all",
+        "mode": "client",
+        "script": "client/leaves.txt"
+      }
+    ]
+  }
+}

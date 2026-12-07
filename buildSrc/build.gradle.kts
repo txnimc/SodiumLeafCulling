@@ -1,16 +1,16 @@
-﻿plugins {
+// Shared build logic for every target's buildscript (build.<toolchain>.gradle.kts): Java versions, metadata values,
+// other mods, publishing, the playtest run wiring and the dev/renames.json pass. Plain Kotlin and Gradle API, no
+// loader plugins.
+plugins {
     `kotlin-dsl`
-    id("me.modmuss50.mod-publish-plugin") version "0.6.3" apply false
 }
 
 repositories {
     mavenCentral()
     gradlePluginPortal()
-    maven("https://maven.kikugie.dev/snapshots")
-    maven("https://maven.kikugie.dev/releases")
 }
 
 dependencies {
-   implementation("me.modmuss50:mod-publish-plugin:0.6.3")
-
+    // uploads to Modrinth and CurseForge (ModTarget.configurePublishing)
+    implementation("me.modmuss50:mod-publish-plugin:2.2.1")
 }

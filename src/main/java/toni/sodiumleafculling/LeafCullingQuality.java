@@ -1,28 +1,15 @@
 package toni.sodiumleafculling;
 
-import net.minecraft.network.chat.Component;
-#if AFTER_21_1
-import net.caffeinemc.mods.sodium.client.gui.options.TextProvider;
-#else
-import me.jellysquid.mods.sodium.client.gui.options.TextProvider;
-#endif
-
-public enum LeafCullingQuality implements TextProvider {
-    NONE("options.leaf_culling.none"),
-    HOLLOW("options.leaf_culling.hollow"),
-    SOLID("options.leaf_culling.solid"),
-    SOLID_AGGRESSIVE("options.leaf_culling.solid_aggressive");
-
-    private final Component name;
-
-    LeafCullingQuality(String name) {
-        this.name = Component.translatable(name);
-    }
-
-    @Override
-    public Component getLocalizedName() {
-        return this.name;
-    }
+/** How leaves are culled. The names are the ones the 1.x releases stored. */
+public enum LeafCullingQuality {
+    /** Leaves are drawn as Sodium draws them. */
+    NONE,
+    /** Only the outer two layers of a canopy are drawn. */
+    HOLLOW,
+    /** Leaves enclosed on all six sides are drawn as solid blocks, and the faces against them are dropped. */
+    SOLID,
+    /** The same, for leaves enclosed on their four sides (above and below don't count). */
+    SOLID_AGGRESSIVE;
 
     public boolean isSolid() {
         return this == SOLID || this == SOLID_AGGRESSIVE;

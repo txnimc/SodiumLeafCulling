@@ -1,0 +1,10 @@
+{
+  "sodium_leaf_culling.name": "Sodium Leaf Culling",
+  "sodiumleafculling.options.page": "Leaves",
+  "sodiumleafculling.options.leaf_culling.name": "Leaf Culling Mode",
+  "sodiumleafculling.options.leaf_culling.tooltip": "Leaves behind other leaves are culled to improve performance. Hollow only draws the outer layers of a canopy. Solid draws leaves that are enclosed by other leaves as fast solid blocks; Solid Aggressive does that for leaves enclosed on their four sides.",
+  "options.leaf_culling.none": "None",
+  "options.leaf_culling.hollow": "Hollow",
+  "options.leaf_culling.solid": "Solid",
+  "options.leaf_culling.solid_aggressive": "Solid Aggressive"
+}

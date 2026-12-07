@@ -1,0 +1,3 @@
+[
+  {"regex": "\\bIdentifier\\b", "to": "ResourceLocation", "when": "<1.21.11"}
+]
