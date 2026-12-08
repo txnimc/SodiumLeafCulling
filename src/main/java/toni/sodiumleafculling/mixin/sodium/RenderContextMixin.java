@@ -9,6 +9,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import toni.sodiumleafculling.LeafContext;
 
 /^* Sodium 0.8 (1.21.1): lets BlockRendererMixin read the block being meshed from its parent class. ^/
+@dev.kikugie.fletching_table.mixin.MixinIgnore // added by the mixin plugin, not by the generated list
 @Mixin(value = net.caffeinemc.mods.sodium.client.render.frapi.render.AbstractBlockRenderContext.class, remap = false)
 public abstract class RenderContextMixin implements LeafContext {
     @Shadow protected BlockState state;

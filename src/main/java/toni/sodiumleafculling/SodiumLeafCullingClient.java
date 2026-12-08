@@ -1,7 +1,6 @@
 package toni.sodiumleafculling;
 
 import toni.sodiumleafculling.platform.Platform;
-import toni.sodiumleafculling.playtest.PlaytestChecks;
 
 /** Client-only setup, called by each loader's client entry after {@link SodiumLeafCulling#init}. Never runs on a dedicated server. */
 public final class SodiumLeafCullingClient {
@@ -22,11 +21,6 @@ public final class SodiumLeafCullingClient {
             SodiumLeafCulling.LOG.info("Sodium Options API is not installed: the mode is set in config/{} only", LeafCullingConfig.FILE_NAME);
         }
 
-        // Checks a playtest script can run with `java <name>` (dev/playtest/README.md). Registering is free; they only
-        // run during a playtest. Add one for each feature you want checked from inside the game.
-        PlaytestChecks.register("mod_loaded", () -> PlaytestChecks.result(Platform.get() != null,
-            "platform " + (Platform.get() == null ? "missing" : Platform.get().loader())));
-        toni.sodiumleafculling.selftest.LeafChecks.register();
         SodiumLeafCulling.LOG.info("{} client ready", SodiumLeafCulling.NAME);
     }
 }

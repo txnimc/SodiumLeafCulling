@@ -13,6 +13,7 @@ import toni.sodiumleafculling.LeafCulling;
  * Embeddium (1.20.1) pick one per block model. Only added by LeafCullingMixinPlugin.
  */
 //? if >=26.1 {
+@dev.kikugie.fletching_table.mixin.MixinIgnore // added by the mixin plugin, not by the generated list
 @Mixin(value = net.caffeinemc.mods.sodium.client.render.chunk.compile.pipeline.BlockRenderer.class, remap = false)
 public abstract class BlockRendererMixin {
     @Redirect(method = "renderModel", remap = false, at = @At(value = "INVOKE", remap = false,
@@ -25,7 +26,8 @@ public abstract class BlockRendererMixin {
 }
 //?}
 //? if >=1.21 <26.1 {
-/*@Mixin(value = net.caffeinemc.mods.sodium.client.render.chunk.compile.pipeline.BlockRenderer.class, remap = false)
+/*@dev.kikugie.fletching_table.mixin.MixinIgnore // added by the mixin plugin, not by the generated list
+@Mixin(value = net.caffeinemc.mods.sodium.client.render.chunk.compile.pipeline.BlockRenderer.class, remap = false)
 public abstract class BlockRendererMixin {
     @Redirect(method = "processQuad", remap = false, at = @At(value = "INVOKE", remap = false,
         target = "Lnet/caffeinemc/mods/sodium/client/render/chunk/terrain/material/DefaultMaterials;forRenderLayer"))
@@ -39,7 +41,8 @@ public abstract class BlockRendererMixin {
 }
 *///?}
 //? if fabric && <1.21 {
-/*@Mixin(value = me.jellysquid.mods.sodium.client.render.chunk.compile.pipeline.BlockRenderer.class, remap = false)
+/*@dev.kikugie.fletching_table.mixin.MixinIgnore // added by the mixin plugin, not by the generated list
+@Mixin(value = me.jellysquid.mods.sodium.client.render.chunk.compile.pipeline.BlockRenderer.class, remap = false)
 public abstract class BlockRendererMixin {
     @Redirect(method = "renderModel", remap = false, at = @At(value = "INVOKE", remap = false,
         target = "Lme/jellysquid/mods/sodium/client/render/chunk/terrain/material/DefaultMaterials;forBlockState"))
@@ -54,7 +57,8 @@ public abstract class BlockRendererMixin {
 }
 *///?}
 //? if forge {
-/*@Mixin(value = me.jellysquid.mods.sodium.client.render.chunk.compile.pipeline.BlockRenderer.class, remap = false)
+/*@dev.kikugie.fletching_table.mixin.MixinIgnore // added by the mixin plugin, not by the generated list
+@Mixin(value = me.jellysquid.mods.sodium.client.render.chunk.compile.pipeline.BlockRenderer.class, remap = false)
 public abstract class BlockRendererMixin {
     @Redirect(method = "renderModel", remap = false, at = @At(value = "INVOKE", remap = false,
         target = "Lme/jellysquid/mods/sodium/client/render/chunk/terrain/material/DefaultMaterials;forRenderLayer"))

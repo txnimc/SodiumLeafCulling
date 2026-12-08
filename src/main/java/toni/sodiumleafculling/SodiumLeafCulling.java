@@ -1,7 +1,6 @@
 package toni.sodiumleafculling;
 
 import toni.sodiumleafculling.platform.Platform;
-import toni.sodiumleafculling.playtest.PlaytestBoot;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -27,7 +26,6 @@ public final class SodiumLeafCulling {
 
     public static void init(Platform platform) {
         Platform.set(platform);
-        PlaytestBoot.init();
         LOG.info("{} loaded on {}", NAME, platform.loader());
     }
 }

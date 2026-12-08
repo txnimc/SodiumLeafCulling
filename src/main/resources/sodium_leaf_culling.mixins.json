@@ -4,13 +4,9 @@
   "package": "toni.sodiumleafculling.mixin",
   "plugin": "toni.sodiumleafculling.mixin.LeafCullingMixinPlugin",
   "compatibilityLevel": "JAVA_17",
-  "mixins": [
-  ],
-  "client": [
-    "client.MinecraftMixin"
-  ],
-  "server": [
-  ],
+  "mixins": [],
+  "client": [],
+  "server": [],
   "injectors": {
     "defaultRequire": 1
   }

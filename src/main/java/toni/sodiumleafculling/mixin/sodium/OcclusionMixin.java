@@ -18,6 +18,7 @@ import toni.sodiumleafculling.LeafCulling;
  * Targets are named without descriptors and never remapped: they are Sodium's own methods.
  */
 //? if >=26.1 {
+@dev.kikugie.fletching_table.mixin.MixinIgnore // added by the mixin plugin, not by the generated list
 @Mixin(value = net.caffeinemc.mods.sodium.client.render.model.AbstractBlockRenderContext.class, remap = false)
 public abstract class OcclusionMixin implements LeafContext {
     @Shadow protected BlockState state;
@@ -46,7 +47,8 @@ public abstract class OcclusionMixin implements LeafContext {
 }
 //?}
 //? if >=1.21 <26.1 {
-/*@Mixin(value = net.caffeinemc.mods.sodium.client.render.chunk.compile.pipeline.BlockOcclusionCache.class, remap = false)
+/*@dev.kikugie.fletching_table.mixin.MixinIgnore // added by the mixin plugin, not by the generated list
+@Mixin(value = net.caffeinemc.mods.sodium.client.render.chunk.compile.pipeline.BlockOcclusionCache.class, remap = false)
 public abstract class OcclusionMixin {
     @Inject(method = "shouldDrawSide", at = @At("HEAD"), cancellable = true, remap = false)
     private void sodium_leaf_culling$hideLeafFace(BlockState state, BlockGetter view, BlockPos pos, Direction facing, CallbackInfoReturnable<Boolean> cir) {
@@ -55,7 +57,8 @@ public abstract class OcclusionMixin {
 }
 *///?}
 //? if <1.21 {
-/*@Mixin(value = me.jellysquid.mods.sodium.client.render.chunk.compile.pipeline.BlockOcclusionCache.class, remap = false)
+/*@dev.kikugie.fletching_table.mixin.MixinIgnore // added by the mixin plugin, not by the generated list
+@Mixin(value = me.jellysquid.mods.sodium.client.render.chunk.compile.pipeline.BlockOcclusionCache.class, remap = false)
 public abstract class OcclusionMixin {
     @Inject(method = "shouldDrawSide", at = @At("HEAD"), cancellable = true, remap = false)
     private void sodium_leaf_culling$hideLeafFace(BlockState state, BlockGetter view, BlockPos pos, Direction facing, CallbackInfoReturnable<Boolean> cir) {

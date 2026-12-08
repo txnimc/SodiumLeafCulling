@@ -7,7 +7,6 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.AirBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import toni.sodiumleafculling.playtest.Playtest;
 
 /**
  * The culling rules. Called by the Sodium mixins (mixin/sodium) on chunk meshing threads: no shared state but the
@@ -15,7 +14,7 @@ import toni.sodiumleafculling.playtest.Playtest;
  */
 public final class LeafCulling {
     private static final Direction[] DIRECTIONS = Direction.values();
-    private static final boolean COUNTING = Playtest.ACTIVE;
+    private static final boolean COUNTING = System.getProperty("comparator.playtest.mod") != null;
     public static final LongAdder FACES_HIDDEN = new LongAdder();
     public static final LongAdder SOLID_LEAVES = new LongAdder();
 
