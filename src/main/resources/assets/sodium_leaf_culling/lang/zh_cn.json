@@ -1,0 +1,10 @@
+{
+  "sodium_leaf_culling.name": "Sodium 树叶剔除",
+  "sodiumleafculling.options.page": "树叶",
+  "sodiumleafculling.options.leaf_culling.name": "树叶剔除模式",
+  "sodiumleafculling.options.leaf_culling.tooltip": "被其他树叶遮挡的树叶会被剔除以提升性能。中空仅绘制树冠的外层。实心会将完全被其他树叶包围的树叶作为快速实心方块绘制；激进实心则对四面都被包围的树叶执行同样处理。",
+  "options.leaf_culling.none": "无",
+  "options.leaf_culling.hollow": "中空",
+  "options.leaf_culling.solid": "实心",
+  "options.leaf_culling.solid_aggressive": "激进实心"
+}
