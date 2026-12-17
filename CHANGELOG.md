@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.1
+
+- Bushy leaves from resource packs and Better Foliage no longer turn into opaque blocks
+- Modded leaves in the leaves tag are culled too
+
 ## 2.0.0
 
 - Modernize on new template

@@ -21,16 +21,21 @@ public final class LeafCulling {
     private LeafCulling() {
     }
 
+    /** A leaf block: vanilla's class, or any block in the leaves tag (modded leaves that are not LeavesBlock). */
+    public static boolean isLeaves(BlockState state) {
+        return state.getBlock() instanceof LeavesBlock || state.is(net.minecraft.tags.BlockTags.LEAVES);
+    }
+
     /** True: don't draw this face of the block. Asked for every block face Sodium would draw. */
     public static boolean hideFace(BlockState self, BlockGetter view, BlockPos pos, Direction facing) {
-        if (self == null || view == null || !(self.getBlock() instanceof LeavesBlock)) return false;
+        if (self == null || view == null || !(isLeaves(self))) return false;
         LeafCullingQuality quality = LeafCullingConfig.quality();
         boolean hide = false;
         if (quality == LeafCullingQuality.HOLLOW) {
             hide = deepInLeaves(view, pos, facing, 2);
         } else if (quality.isSolid()) {
             BlockPos otherPos = pos.relative(facing);
-            hide = view.getBlockState(otherPos).getBlock() instanceof LeavesBlock && surroundedByLeaves(view, otherPos, quality);
+            hide = isLeaves(view.getBlockState(otherPos)) && surroundedByLeaves(view, otherPos, quality);
         }
         if (hide && COUNTING) FACES_HIDDEN.increment();
         return hide;
@@ -38,11 +43,57 @@ public final class LeafCulling {
 
     /** True: draw this leaf block as a solid block (no transparency, so no overdraw behind it). */
     public static boolean renderSolid(BlockState state, BlockGetter view, BlockPos pos) {
-        if (state == null || view == null || !(state.getBlock() instanceof LeavesBlock)) return false;
+        if (state == null || view == null || !(isLeaves(state))) return false;
         LeafCullingQuality quality = LeafCullingConfig.quality();
         if (!quality.isSolid() || !surroundedByLeaves(view, pos, quality)) return false;
+        if (bushy(state)) return false;
         if (COUNTING) SOLID_LEAVES.increment();
         return true;
+    }
+
+    private record ModelInfo(Object model, boolean bushy) {
+    }
+
+    private static final java.util.concurrent.ConcurrentHashMap<BlockState, ModelInfo> MODELS = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /**
+     * The leaf model has quads that are not on a block face (bushy leaves from resource packs or Better Foliage). Such a
+     * block is never drawn solid: its overhanging quads would turn opaque. Remembered per model, so a resource pack
+     * change is seen.
+     */
+    public static boolean bushy(BlockState state) {
+        Object model = model(state);
+        ModelInfo known = MODELS.get(state);
+        if (known != null && known.model() == model) return known.bushy();
+        boolean bushy;
+        try {
+            bushy = hasFreeQuads(model, state);
+        } catch (RuntimeException e) {
+            bushy = false;
+        }
+        MODELS.put(state, new ModelInfo(model, bushy));
+        return bushy;
+    }
+
+    private static Object model(BlockState state) {
+        //? if >=26.1 {
+        return net.minecraft.client.Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(state);
+        //?} else {
+        /*return net.minecraft.client.Minecraft.getInstance().getBlockRenderer().getBlockModel(state);
+        *///?}
+    }
+
+    private static boolean hasFreeQuads(Object model, BlockState state) {
+        //? if >=26.1 {
+        var parts = new java.util.ArrayList<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart>();
+        ((net.minecraft.client.renderer.block.dispatch.BlockStateModel) model).collectParts(net.minecraft.util.RandomSource.create(42L), parts);
+        for (var part : parts) {
+            if (!part.getQuads(null).isEmpty()) return true;
+        }
+        return false;
+        //?} else {
+        /*return !((net.minecraft.client.resources.model.BakedModel) model).getQuads(state, null, net.minecraft.util.RandomSource.create(42L)).isEmpty();
+        *///?}
     }
 
     /** Every side (in the aggressive mode: every horizontal side) is a leaf block or a solid block. */
@@ -53,7 +104,7 @@ public final class LeafCulling {
             if (aggressive && direction.getAxis() == Direction.Axis.Y) continue;
             side.setWithOffset(pos, direction);
             BlockState state = view.getBlockState(side);
-            if (state.getBlock() instanceof LeavesBlock) continue;
+            if (isLeaves(state)) continue;
             if (isSolid(state, view, side)) continue;
             return false;
         }
@@ -67,7 +118,7 @@ public final class LeafCulling {
             next.move(facing);
             BlockState state = view.getBlockState(next);
             if (i == 1 && state.getBlock() instanceof AirBlock) return false;
-            if (!(state.getBlock() instanceof LeavesBlock)) return false;
+            if (!(isLeaves(state))) return false;
         }
         return true;
     }

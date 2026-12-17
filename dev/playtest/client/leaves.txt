@@ -51,6 +51,17 @@ java hidden no
 java solid no
 shot 4_none
 
+# bushy leaves (a model with quads off the block faces; the playtest gives azalea leaves one): never made solid,
+# their overhanging quads would turn opaque. Faces between them are still dropped.
+java mode SOLID_AGGRESSIVE
+cmd fill 4 -60 -3 10 -54 3 minecraft:stone
+wait 20
+cmd fill 4 -60 -3 10 -54 3 minecraft:azalea_leaves[persistent=true]
+wait 60
+java hidden yes
+java solid no
+shot 5_bushy
+
 java mode SOLID_AGGRESSIVE
 cmd fill 4 -60 -3 10 -54 3 minecraft:stone
 cmd fill 4 -60 -3 10 -54 3 minecraft:air
