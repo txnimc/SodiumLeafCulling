@@ -1,0 +1,76 @@
+# What leaf culling saves: a wood of 32000 leaves drawn with Sodium's own leaves, then with the default mode.
+
+until chunks
+hud off
+cmd time set 6000
+cmd weather clear
+[>=1.21.11] cmd gamerule advance_time false
+[<1.21.11] cmd gamerule doDaylightCycle false
+[>=1.21.11] cmd gamerule spawn_mobs false
+[<1.21.11] cmd gamerule doMobSpawning false
+cmd gamemode creative @a
+cmd tp @a -4.5 -45 0.5 -90 12
+cmd gamemode spectator @a
+until still
+java mode NONE
+cmd fill 8 -60 -24 23 -47 -9 minecraft:oak_leaves[persistent=true]
+cmd fill 8 -60 -8 23 -47 7 minecraft:oak_leaves[persistent=true]
+cmd fill 8 -60 8 23 -47 23 minecraft:oak_leaves[persistent=true]
+cmd fill 24 -60 -24 39 -47 -9 minecraft:oak_leaves[persistent=true]
+cmd fill 24 -60 -8 39 -47 7 minecraft:oak_leaves[persistent=true]
+cmd fill 24 -60 8 39 -47 23 minecraft:oak_leaves[persistent=true]
+cmd fill 40 -60 -24 55 -47 -9 minecraft:oak_leaves[persistent=true]
+cmd fill 40 -60 -8 55 -47 7 minecraft:oak_leaves[persistent=true]
+cmd fill 40 -60 8 55 -47 23 minecraft:oak_leaves[persistent=true]
+wait 40
+until chunks
+java hidden no
+until calm
+perf start warmup
+wait 200
+perf stop
+until calm
+perf start none
+wait 200
+perf stop
+
+java mode SOLID_AGGRESSIVE
+cmd fill 8 -60 -24 23 -47 -9 minecraft:stone
+cmd fill 8 -60 -8 23 -47 7 minecraft:stone
+cmd fill 8 -60 8 23 -47 23 minecraft:stone
+cmd fill 24 -60 -24 39 -47 -9 minecraft:stone
+cmd fill 24 -60 -8 39 -47 7 minecraft:stone
+cmd fill 24 -60 8 39 -47 23 minecraft:stone
+cmd fill 40 -60 -24 55 -47 -9 minecraft:stone
+cmd fill 40 -60 -8 55 -47 7 minecraft:stone
+cmd fill 40 -60 8 55 -47 23 minecraft:stone
+wait 10
+cmd fill 8 -60 -24 23 -47 -9 minecraft:oak_leaves[persistent=true]
+cmd fill 8 -60 -8 23 -47 7 minecraft:oak_leaves[persistent=true]
+cmd fill 8 -60 8 23 -47 23 minecraft:oak_leaves[persistent=true]
+cmd fill 24 -60 -24 39 -47 -9 minecraft:oak_leaves[persistent=true]
+cmd fill 24 -60 -8 39 -47 7 minecraft:oak_leaves[persistent=true]
+cmd fill 24 -60 8 39 -47 23 minecraft:oak_leaves[persistent=true]
+cmd fill 40 -60 -24 55 -47 -9 minecraft:oak_leaves[persistent=true]
+cmd fill 40 -60 -8 55 -47 7 minecraft:oak_leaves[persistent=true]
+cmd fill 40 -60 8 55 -47 23 minecraft:oak_leaves[persistent=true]
+wait 40
+until chunks
+java hidden yes
+until calm
+perf start solid_aggressive
+wait 200
+perf stop
+
+cmd fill 8 -60 -24 23 -47 -9 minecraft:air
+cmd fill 8 -60 -8 23 -47 7 minecraft:air
+cmd fill 8 -60 8 23 -47 23 minecraft:air
+cmd fill 24 -60 -24 39 -47 -9 minecraft:air
+cmd fill 24 -60 -8 39 -47 7 minecraft:air
+cmd fill 24 -60 8 39 -47 23 minecraft:air
+cmd fill 40 -60 -24 55 -47 -9 minecraft:air
+cmd fill 40 -60 -8 55 -47 7 minecraft:air
+cmd fill 40 -60 8 55 -47 23 minecraft:air
+
+# limits, well clear of what a Ryzen 7 5800X with a Radeon 7800 XT needs
+compare solid_aggressive none frame_avg <= 10%
