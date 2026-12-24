@@ -26,6 +26,15 @@ public final class LeafChecks {
         // java hidden yes|no, java solid yes|no  -> since the last `java mode`: leaf faces were dropped / leaves were meshed solid
         ol1v3.comparator.api.Checks.registerWithArgument("hidden", arg -> expect(arg, LeafCulling.FACES_HIDDEN.sum(), "faces hidden"));
         ol1v3.comparator.api.Checks.registerWithArgument("solid", arg -> expect(arg, LeafCulling.SOLID_LEAVES.sum(), "solid leaf quads or blocks"));
+
+        // java solid_mode  -> in a solid mode: faces dropped and leaves solid, or neither with a shader pack that cuts holes in solid leaves
+        ol1v3.comparator.api.Checks.register("solid_mode", () -> {
+            boolean wanted = !toni.sodiumleafculling.ShaderPacks.cutHolesInSolidLeaves();
+            long hidden = LeafCulling.FACES_HIDDEN.sum();
+            long solid = LeafCulling.SOLID_LEAVES.sum();
+            return ol1v3.comparator.api.Checks.result(wanted == (hidden > 0) && wanted == (solid > 0),
+                hidden + " faces hidden, " + solid + " solid, shader pack " + (toni.sodiumleafculling.ShaderPacks.inUse() ? "on" : "off"));
+        });
     }
 
     private static ol1v3.comparator.api.Checks.Result expect(String arg, long count, String what) {

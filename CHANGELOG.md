@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.2
+
+- Trees no longer look hollow with shaders on in the solid modes
+- Bushy leaves no longer have see-through gaps in the solid modes
+
 ## 2.0.1
 
 - Updated to 26.4.1

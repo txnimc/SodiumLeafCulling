@@ -13,13 +13,14 @@ java mod_loaded
 java active
 
 # solid aggressive (the default): leaves enclosed on four sides become solid, faces against them are dropped
+# (java solid_mode: with a shader pack that cuts holes in solid leaves neither may happen; run it with --shader-pack too)
 java mode SOLID_AGGRESSIVE
 cmd fill 4 -60 -3 10 -54 3 minecraft:stone
 wait 20
 cmd fill 4 -60 -3 10 -54 3 minecraft:oak_leaves[persistent=true]
 wait 60
-java hidden yes
-java solid yes
+until chunks
+java solid_mode
 shot 1_solid_aggressive
 
 java mode SOLID
@@ -27,8 +28,8 @@ cmd fill 4 -60 -3 10 -54 3 minecraft:stone
 wait 20
 cmd fill 4 -60 -3 10 -54 3 minecraft:oak_leaves[persistent=true]
 wait 60
-java hidden yes
-java solid yes
+until chunks
+java solid_mode
 shot 2_solid
 
 # hollow: only the outer two layers are drawn, nothing is made solid
@@ -37,6 +38,7 @@ cmd fill 4 -60 -3 10 -54 3 minecraft:stone
 wait 20
 cmd fill 4 -60 -3 10 -54 3 minecraft:oak_leaves[persistent=true]
 wait 60
+until chunks
 java hidden yes
 java solid no
 shot 3_hollow
@@ -47,18 +49,20 @@ cmd fill 4 -60 -3 10 -54 3 minecraft:stone
 wait 20
 cmd fill 4 -60 -3 10 -54 3 minecraft:oak_leaves[persistent=true]
 wait 60
+until chunks
 java hidden no
 java solid no
 shot 4_none
 
 # bushy leaves (a model with quads off the block faces; the playtest gives azalea leaves one): never made solid,
-# their overhanging quads would turn opaque. Faces between them are still dropped.
+# their overhanging quads would turn opaque. So no face behind one may be dropped either: the cube would look hollow.
 java mode SOLID_AGGRESSIVE
 cmd fill 4 -60 -3 10 -54 3 minecraft:stone
 wait 20
 cmd fill 4 -60 -3 10 -54 3 minecraft:azalea_leaves[persistent=true]
 wait 60
-java hidden yes
+until chunks
+java hidden no
 java solid no
 shot 5_bushy
 

@@ -35,7 +35,8 @@ public final class LeafCulling {
             hide = deepInLeaves(view, pos, facing, 2);
         } else if (quality.isSolid()) {
             BlockPos otherPos = pos.relative(facing);
-            hide = isLeaves(view.getBlockState(otherPos)) && surroundedByLeaves(view, otherPos, quality);
+            // only behind a leaf that really is opaque: behind a see-through one the canopy would look hollow
+            hide = drawnSolid(view.getBlockState(otherPos), view, otherPos, quality);
         }
         if (hide && COUNTING) FACES_HIDDEN.increment();
         return hide;
@@ -43,12 +44,16 @@ public final class LeafCulling {
 
     /** True: draw this leaf block as a solid block (no transparency, so no overdraw behind it). */
     public static boolean renderSolid(BlockState state, BlockGetter view, BlockPos pos) {
-        if (state == null || view == null || !(isLeaves(state))) return false;
+        if (state == null || view == null) return false;
         LeafCullingQuality quality = LeafCullingConfig.quality();
-        if (!quality.isSolid() || !surroundedByLeaves(view, pos, quality)) return false;
-        if (bushy(state)) return false;
+        if (!quality.isSolid() || !drawnSolid(state, view, pos, quality)) return false;
         if (COUNTING) SOLID_LEAVES.increment();
         return true;
+    }
+
+    /** The leaf block at that position ends up as an opaque block. Both rules above must agree on this. */
+    private static boolean drawnSolid(BlockState state, BlockGetter view, BlockPos pos, LeafCullingQuality quality) {
+        return isLeaves(state) && surroundedByLeaves(view, pos, quality) && !bushy(state) && !ShaderPacks.cutHolesInSolidLeaves();
     }
 
     private record ModelInfo(Object model, boolean bushy) {
