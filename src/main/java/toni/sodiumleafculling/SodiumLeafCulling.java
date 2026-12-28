@@ -17,11 +17,7 @@ public final class SodiumLeafCulling {
     }
 
     public static net.minecraft.resources.Identifier id(String path) {
-        //? if >=1.21 {
-        return net.minecraft.resources.Identifier.fromNamespaceAndPath(MOD_ID, path);
-        //?} else {
-        /*return new net.minecraft.resources.Identifier(MOD_ID, path);
-        *///?}
+        return new net.minecraft.resources.Identifier(MOD_ID, path);
     }
 
     public static void init(Platform platform) {

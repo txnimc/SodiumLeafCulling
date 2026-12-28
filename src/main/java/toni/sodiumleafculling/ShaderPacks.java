@@ -43,17 +43,11 @@ public final class ShaderPacks {
      * stay opaque with the same pack.
      */
     public static boolean cutHolesInSolidLeaves() {
-        //? if >=26.1 {
-        return inUse();
-        //?}
         //? if forge {
         /*return inUse();
-        *///?}
+*///?}
         //? if fabric && <1.21 {
-        /*return false;
-        *///?}
-        //? if >=1.21 <26.1 {
-        /*return false;
-        *///?}
+        return false;
+        //?}
     }
 }

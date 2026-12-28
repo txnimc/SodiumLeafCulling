@@ -81,24 +81,11 @@ public final class LeafCulling {
     }
 
     private static Object model(BlockState state) {
-        //? if >=26.1 {
-        return net.minecraft.client.Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(state);
-        //?} else {
-        /*return net.minecraft.client.Minecraft.getInstance().getBlockRenderer().getBlockModel(state);
-        *///?}
+        return net.minecraft.client.Minecraft.getInstance().getBlockRenderer().getBlockModel(state);
     }
 
     private static boolean hasFreeQuads(Object model, BlockState state) {
-        //? if >=26.1 {
-        var parts = new java.util.ArrayList<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart>();
-        ((net.minecraft.client.renderer.block.dispatch.BlockStateModel) model).collectParts(net.minecraft.util.RandomSource.create(42L), parts);
-        for (var part : parts) {
-            if (!part.getQuads(null).isEmpty()) return true;
-        }
-        return false;
-        //?} else {
-        /*return !((net.minecraft.client.resources.model.BakedModel) model).getQuads(state, null, net.minecraft.util.RandomSource.create(42L)).isEmpty();
-        *///?}
+        return !((net.minecraft.client.resources.model.BakedModel) model).getQuads(state, null, net.minecraft.util.RandomSource.create(42L)).isEmpty();
     }
 
     /** Every side (in the aggressive mode: every horizontal side) is a leaf block or a solid block. */
@@ -129,10 +116,6 @@ public final class LeafCulling {
     }
 
     private static boolean isSolid(BlockState state, BlockGetter view, BlockPos pos) {
-        //? if >=26.1 {
-        return state.isSolidRender();
-        //?} else {
-        /*return state.isSolidRender(view, pos);
-        *///?}
+        return state.isSolidRender(view, pos);
     }
 }
