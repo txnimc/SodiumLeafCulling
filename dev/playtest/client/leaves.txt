@@ -54,13 +54,14 @@ java hidden no
 java solid no
 shot 4_none
 
-# bushy leaves (a model with quads off the block faces; the playtest gives azalea leaves one, birch leaves on 1.16.5, which has no azalea:
-# java bushy_model): never made solid,
-# their overhanging quads would turn opaque. So no face behind one may be dropped either: the cube would look hollow.
+# bushy leaves (a model with quads off the block faces; the playtest gives azalea leaves one, and birch leaves on 1.16.5, which has
+# no azalea: `java bushy_model`): never made solid, their overhanging quads would turn opaque. So no face behind one may be dropped either: the cube would look hollow.
 [<1.17] java bushy_model
-java mode SOLID_AGGRESSIVE
 cmd fill 4 -60 -3 10 -54 3 minecraft:stone
 wait 20
+until chunks
+# only now, or a late rebuild of the oak leaves is counted
+java mode SOLID_AGGRESSIVE
 [>=1.17] cmd fill 4 -60 -3 10 -54 3 minecraft:azalea_leaves[persistent=true]
 [<1.17] cmd fill 4 -60 -3 10 -54 3 minecraft:birch_leaves[persistent=true]
 wait 60
