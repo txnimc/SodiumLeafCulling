@@ -36,7 +36,7 @@ public final class LeafCullingMixinPlugin implements IMixinConfigPlugin {
     @Override
     public List<String> getMixins() {
         List<String> mixins = new ArrayList<>();
-        String renderer = "me.jellysquid.mods.sodium.client.render.chunk.compile.pipeline.BlockRenderer";
+        String renderer = "me.jellysquid.mods.sodium.client.render.pipeline.BlockRenderer";
         if (xenon()) {
             LOG.info("Xenon is installed and culls leaves itself: Sodium Leaf Culling is switched off");
             return mixins;
@@ -47,6 +47,7 @@ public final class LeafCullingMixinPlugin implements IMixinConfigPlugin {
         }
         mixins.add("sodium.OcclusionMixin");
         mixins.add("sodium.BlockRendererMixin");
+        mixins.add("sodium.RebuildTaskMixin");
         active = true;
         return mixins;
     }

@@ -1,46 +1,43 @@
 package toni.sodiumleafculling.mixin.sodium;
 
+import me.jellysquid.mods.sodium.client.render.chunk.compile.ChunkBuildBuffers;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
-import toni.sodiumleafculling.LeafContext;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import toni.sodiumleafculling.LeafCulling;
+import toni.sodiumleafculling.SolidBuffers;
 
 /**
- * Enclosed leaves are meshed as solid blocks. Each Sodium generation picks the render layer in another place:
- * 0.9 (26.x) has vanilla's "force opaque" switch for fast leaves, 0.8 (1.21.1) picks a material per quad, 0.5 and
- * Embeddium (1.20.1) pick one per block model. Only added by LeafCullingMixinPlugin.
+ * Enclosed leaves are meshed as solid blocks. This old Sodium picks the buffer of the block's render layer before it calls
+ * the block renderer, which here takes the solid layer's instead. (Not done with a redirect of that call: Indium has one.)
+ * Only added by LeafCullingMixinPlugin.
  */
-//? if fabric && <1.21 {
 @dev.kikugie.fletching_table.mixin.MixinIgnore // added by the mixin plugin, not by the generated list
-@Mixin(value = me.jellysquid.mods.sodium.client.render.chunk.compile.pipeline.BlockRenderer.class, remap = false)
-public abstract class BlockRendererMixin {
-    @Redirect(method = "renderModel", remap = false, at = @At(value = "INVOKE", remap = false,
-        target = "Lme/jellysquid/mods/sodium/client/render/chunk/terrain/material/DefaultMaterials;forBlockState"))
-    private me.jellysquid.mods.sodium.client.render.chunk.terrain.material.Material sodium_leaf_culling$solidLeaves(BlockState state,
-            me.jellysquid.mods.sodium.client.render.chunk.compile.pipeline.BlockRenderContext context,
-            me.jellysquid.mods.sodium.client.render.chunk.compile.ChunkBuildBuffers buffers) {
-        if (LeafCulling.renderSolid(state, context.world(), context.pos())) {
-            return me.jellysquid.mods.sodium.client.render.chunk.terrain.material.DefaultMaterials.SOLID;
-        }
-        return me.jellysquid.mods.sodium.client.render.chunk.terrain.material.DefaultMaterials.forBlockState(state);
+@Mixin(value = me.jellysquid.mods.sodium.client.render.pipeline.BlockRenderer.class, remap = false)
+public abstract class BlockRendererMixin implements SolidBuffers {
+    @Unique
+    private ChunkBuildBuffers sodium_leaf_culling$buffers;
+
+    @Override
+    public void sodium_leaf_culling$setBuffers(ChunkBuildBuffers buffers) {
+        this.sodium_leaf_culling$buffers = buffers;
+    }
+
+    //? if >=1.17 {
+    @ModifyVariable(method = "renderModel", at = @At("HEAD"), argsOnly = true, remap = false)
+    private me.jellysquid.mods.sodium.client.render.chunk.compile.buffers.ChunkModelBuilder sodium_leaf_culling$solidLeaves(
+            me.jellysquid.mods.sodium.client.render.chunk.compile.buffers.ChunkModelBuilder buffer, BlockAndTintGetter world, BlockState state, BlockPos pos) {
+    //?} else {
+    /*@ModifyVariable(method = "renderModel", at = @At("HEAD"), argsOnly = true, remap = false)
+    private me.jellysquid.mods.sodium.client.render.chunk.compile.buffers.ChunkModelBuffers sodium_leaf_culling$solidLeaves(
+            me.jellysquid.mods.sodium.client.render.chunk.compile.buffers.ChunkModelBuffers buffer, BlockAndTintGetter world, BlockState state, BlockPos pos) {
+    *///?}
+        if (this.sodium_leaf_culling$buffers == null || !LeafCulling.renderSolid(state, world, pos)) return buffer;
+        return this.sodium_leaf_culling$buffers.get(RenderType.solid());
     }
 }
-//?}
-//? if forge {
-/*@dev.kikugie.fletching_table.mixin.MixinIgnore // added by the mixin plugin, not by the generated list
-@Mixin(value = me.jellysquid.mods.sodium.client.render.chunk.compile.pipeline.BlockRenderer.class, remap = false)
-public abstract class BlockRendererMixin {
-    @Redirect(method = "renderModel", remap = false, at = @At(value = "INVOKE", remap = false,
-        target = "Lme/jellysquid/mods/sodium/client/render/chunk/terrain/material/DefaultMaterials;forRenderLayer"))
-    private me.jellysquid.mods.sodium.client.render.chunk.terrain.material.Material sodium_leaf_culling$solidLeaves(net.minecraft.client.renderer.RenderType layer,
-            me.jellysquid.mods.sodium.client.render.chunk.compile.pipeline.BlockRenderContext context,
-            me.jellysquid.mods.sodium.client.render.chunk.compile.ChunkBuildBuffers buffers) {
-        if (LeafCulling.renderSolid(context.state(), context.world(), context.pos())) {
-            return me.jellysquid.mods.sodium.client.render.chunk.terrain.material.DefaultMaterials.SOLID;
-        }
-        return me.jellysquid.mods.sodium.client.render.chunk.terrain.material.DefaultMaterials.forRenderLayer(layer);
-    }
-}
-*///?}

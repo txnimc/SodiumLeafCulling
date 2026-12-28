@@ -11,12 +11,18 @@
 val t = extra["target"] as ModTarget
 
 repositories {
-    // Sodium Options API 2.0.0 is not published yet: its jars come from the sibling project's dist/ folder
-    // (coordinates local:sodium_options_api:<version>+<target>). Replace with the Modrinth coordinates once it is released.
+    // Sodium Options API for these versions is not published yet: its jars come from the sibling project's dist/ folder
+    // (coordinates local:sodium_options_api:<version>+<target>).
     flatDir { dirs(rootProject.file("../sodium-options-api/dist")) }
 }
 
-if (t.loader == "fabric" && t.matches("<1.21")) {
-    // Sodium 0.5 refuses to start on any LWJGL but 3.3.1; Loom's dev runs use a 3.3.2 snapshot. Dev runs only.
-    tasks.withType<JavaExec>().configureEach { systemProperty("sodium.checks.issue2561", "false") }
+if (t.loader == "fabric") {
+    // Dev runs only: ModernFix (it comes with Comparator) can't handle a mod whose files lie in several folders and
+    // reports them as missing, such as the playtest's bushy leaf model. A jar has one root and is not affected.
+    val option = "mixin.perf.resourcepacks=false"
+    val config = file("run/config/modernfix-mixins.properties")
+    if (!config.exists() || option !in config.readLines()) {
+        config.parentFile.mkdirs()
+        config.appendText("$option\n")
+    }
 }

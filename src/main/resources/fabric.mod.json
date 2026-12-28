@@ -18,7 +18,7 @@
     "fabricloader": ">=${fabric_loader}",
     "minecraft": "${mc_range}",
     "java": ">=${java}",
-    "sodium": ">=${mc.startsWith('26') ? '0.9.0' : mc.startsWith('1.21') ? '0.8.0' : '0.5.0'}"
+    "sodium": "${mc.startsWith('1.19') ? '>=0.4.4 <0.5.0' : mc.startsWith('1.18') ? '>=0.4.1 <0.5.0' : '>=0.2.0 <0.3.0'}"
   },
   "recommends": {
     "sodium_options_api": "*"

@@ -39,15 +39,10 @@ public final class ShaderPacks {
 
     /**
      * Shader packs such as Complementary drop transparent pixels in the solid layer too, so a "solid" leaf still has
-     * holes. Seen on Sodium 0.9 (26.x) and on Forge with Embeddium and Oculus; on 1.21.1 and Fabric 1.20.1 solid leaves
-     * stay opaque with the same pack.
+     * holes. Seen on 1.16.5, 1.18.2 and 1.19.2, on Fabric (Sodium and Iris) and Forge
+     * (Embeddium and Oculus) alike.
      */
     public static boolean cutHolesInSolidLeaves() {
-        //? if forge {
-        /*return inUse();
-*///?}
-        //? if fabric && <1.21 {
-        return false;
-        //?}
+        return inUse();
     }
 }

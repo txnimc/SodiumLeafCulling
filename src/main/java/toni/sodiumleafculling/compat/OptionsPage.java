@@ -9,8 +9,8 @@ import toni.sodiumoptionsapi.api.options.OptionImpact;
 import toni.sodiumoptionsapi.api.options.SodiumOptions;
 
 /**
- * The setting in Sodium's video settings, through Sodium Options API: the same code gives a page in official Sodium
- * (1.21.1 and up) and in Sodium 0.5 / Embeddium (1.20.1). Only loaded when Sodium Options API is installed
+ * The setting in Sodium's video settings, through Sodium Options API: the same code as on newer
+ * versions. Only loaded when Sodium Options API is installed
  * (SodiumLeafCullingClient reaches it by name).
  */
 public final class OptionsPage {

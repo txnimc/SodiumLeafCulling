@@ -41,7 +41,7 @@ public final class LeafCullingConfig {
             return;
         }
         try {
-            JsonObject json = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8)).getAsJsonObject();
+            JsonObject json = new JsonParser().parse(Files.readString(file, StandardCharsets.UTF_8)).getAsJsonObject();
             quality = LeafCullingQuality.valueOf(json.get("quality").getAsString().trim().toUpperCase(java.util.Locale.ROOT));
         } catch (IOException | RuntimeException e) {
             SodiumLeafCulling.LOG.warn("Could not read config/{}, using {}", FILE_NAME, DEFAULT, e);

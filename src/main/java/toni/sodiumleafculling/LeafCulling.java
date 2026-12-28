@@ -84,8 +84,18 @@ public final class LeafCulling {
         return net.minecraft.client.Minecraft.getInstance().getBlockRenderer().getBlockModel(state);
     }
 
+    //? if >=1.19 {
+    private static net.minecraft.util.RandomSource random() {
+        return net.minecraft.util.RandomSource.create(42L);
+    }
+    //?} else {
+    /*private static java.util.Random random() {
+        return new java.util.Random(42L);
+    }
+    *///?}
+
     private static boolean hasFreeQuads(Object model, BlockState state) {
-        return !((net.minecraft.client.resources.model.BakedModel) model).getQuads(state, null, net.minecraft.util.RandomSource.create(42L)).isEmpty();
+        return !((net.minecraft.client.resources.model.BakedModel) model).getQuads(state, null, random()).isEmpty();
     }
 
     /** Every side (in the aggressive mode: every horizontal side) is a leaf block or a solid block. */

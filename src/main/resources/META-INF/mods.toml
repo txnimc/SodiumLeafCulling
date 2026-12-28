@@ -21,11 +21,10 @@ versionRange = "[${mc},${mc_next})"
 ordering = "NONE"
 side = "BOTH"
 
-# Xenon (an Embeddium fork with its own leaf culling) also answers to this id; with it the mod switches itself off
 [[dependencies.${id}]]
 modId = "embeddium"
 mandatory = true
-versionRange = "[0.3,)"
+versionRange = "[0.3.18,)"
 ordering = "AFTER"
 side = "CLIENT"
 
