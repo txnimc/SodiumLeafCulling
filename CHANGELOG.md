@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.3
+
+- Added 26.2 and 26.3 versions
+
 ## 2.0.2
 
 - Trees no longer look hollow with shaders on in the solid modes
