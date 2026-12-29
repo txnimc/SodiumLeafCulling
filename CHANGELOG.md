@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.2 for older versions
+
+- Port to 1.19.2, 1.18.2 and 1.16.5
+
 ## 2.0.2
 
 - Trees no longer look hollow with shaders on in the solid modes
